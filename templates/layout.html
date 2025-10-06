@@ -21,9 +21,14 @@
                 <a href="{% url 'aboutpage' %}">About</a>
                 <a href="{% url 'contactpage' %}">Contact</a>
                 <a href="{% url 'blogHome' %}">Blog</a>
+                
+                {% if user.is_superuser %}
+
                 <a href="{% url 'blogNew' %}">add Blog</a>
-                <a href="{% url 'userLogin' %}">Login</a>
-                <button>Login</button>
+
+                {% endif %}
+
+                <button><a href="{% url 'userLogin' %}">Login</a></button>
         </nav>
 
     </header>

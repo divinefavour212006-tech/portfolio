@@ -1,0 +1,24 @@
+{% extends 'layout.html' %}
+
+{% load static %}
+
+{% block css %}
+  <link rel="stylesheet" href="{% static 'css/style2' %}" />
+{% endblock %}
+
+{% block main %}
+  <h1>welcome to the blog page</h1>
+
+  <!-- display all blogs from the db -->
+
+{% for blog in blogs %}
+    <div>
+      <img src="{{ blog.image.url }}" alt="blog img" width="400px" height="400px" style="object-fit: cover" />
+      <h3>{{ blog.title }}</h3>
+      <a href=" {% url 'blogDetails' pk=blog.pk %} ">read more</a>
+      <p>written by: {{ blog.author }}</p>
+      <p>published date: {{ blog.date }}</p>
+    </div>
+  {% endfor %}
+  
+{% endblock main %}

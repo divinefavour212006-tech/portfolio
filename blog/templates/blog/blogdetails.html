@@ -1,0 +1,25 @@
+{% extends 'layout.html' %}
+
+{% block main %}
+<h2> details about this blog</h2>
+    <section>
+        {% comment %} <a href=" {{url "blogHome" }} ">back</a> {% endcomment %}
+
+        <img src=" {{blog.image.url}} " alt="blog img" width="100%" height="400px" style="object-fit:cover">
+        <h1> {{blog.title}} </h1>
+        <p> {{blog.description}} </p>
+        <p> {{blog.content}} </p>
+        <p>wrtitten by: {{blog.author}} </p>
+        <p>Published date: {{blog.date}} </p>
+
+        {% if user.is_authenticated and user.is_superuser %}
+            <form action=" {% url "deleteBlog" blog.id %} " methods="post">
+                {% csrf_token %}
+                <button>Delete</button>
+            </form>
+        {% endif %}
+    </section>
+{% endblock main %}
+
+
+

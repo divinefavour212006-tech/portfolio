@@ -1,0 +1,12 @@
+{% extends 'layout.html' %}
+
+{% block main %}
+  <h2>add a new blog</h2>
+  <section>
+    <form action="" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form }}
+      <button>post</button>
+    </form>
+  </section>
+{% endblock %}

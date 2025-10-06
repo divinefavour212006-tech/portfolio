@@ -1,0 +1,41 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    {% block css %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    {% endblock css %}
+
+<body>
+    <header>
+    
+         <nav>
+
+                <a href="{% url 'homepage' %}">Home</a>
+                <a href="{% url 'aboutpage' %}">About</a>
+                <a href="{% url 'contactpage' %}">Contact</a>
+                <a href="{% url 'blogHome' %}">Blog</a>
+                <a href="{% url 'blogNew' %}">add Blog</a>
+                <a href="{% url 'userLogin' %}">Login</a>
+                <button>Login</button>
+        </nav>
+
+    </header>
+
+    <main>
+    {%block main%}
+
+    {% endblock main  %}
+    </main>
+
+    <footer>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo, reprehenderit?
+    </footer>
+</body>
+</html>

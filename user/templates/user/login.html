@@ -1,0 +1,10 @@
+{% block main %}
+<section>
+    <form action="" method="post">
+        {{form}}
+        {% csrf_token %}
+        <button>Login</button>
+    </form>
+    <p>Don't have an account alredy? click <a href="{% url "userRegister" %}">here</a>to sign up for one</p>
+</section>
+{% endblock main %}
